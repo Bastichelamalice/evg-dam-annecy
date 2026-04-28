@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVG Dam — Koh-Lanta Annecy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --jungle: #0e2410;
+    --jungle-mid: #1c3d1c;
+    --jungle-light: #2d5c2d;
+    --gold: #c8a84b;
+    --gold-light: #e8cc80;
+    --gold-pale: #f5e9c0;
+    --sand: #f7f0e0;
+    --sand-dark: #e8ddc4;
+    --red-tribe: #8b2020;
+    --blue-tribe: #1a3a5c;
+    --ink: #1a1510;
+    --ink-mid: #3d3325;
+    --ink-light: #7a6d5a;
+    --white: #fff;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sand);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAV TABS ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--jungle);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-brand {
+    padding: 0 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-right: 1px solid rgba(200,168,75,0.25);
+    height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 0 20px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.75); }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .nav-tab .tab-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; opacity: 0.5;
+  }
+  .nav-tab.active .tab-dot { opacity: 1; }
+  .nav-tab .soon {
+    font-size: 9px; letter-spacing: 0; font-weight: 400;
+    opacity: 0.4; text-transform: none;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--jungle);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,168,75,0.04) 39px, rgba(200,168,75,0.04) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,168,75,0.04) 39px, rgba(200,168,75,0.04) 40px);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 700;
+    font-style: italic;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hero-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border: 1px solid rgba(200,168,75,0.3);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.03em;
+  }
+  .hero-pill span { color: var(--gold); font-weight: 500; }
+
+  /* ── SECTION WRAPPER ── */
+  .content { padding: 0 48px 64px; }
+
+  /* ── DAY BLOCKS ── */
+  .day-block {
+    margin-top: 40px;
+    border-left: 2px solid var(--gold);
+    padding-left: 28px;
+  }
+  .day-label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .day-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .day-tagline {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-left: auto;
+  }
+
+  /* ── TIMELINE SLOTS ── */
+  .timeline { display: flex; flex-direction: column; gap: 3px; }
+
+  .slot {
+    display: grid;
+    grid-template-columns: 68px 40px 1fr;
+    align-items: start;
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .slot:hover { box-shadow: 0 2px 16px rgba(14,36,16,0.08); }
+
+  .slot-time-col {
+    background: var(--jungle);
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 60px;
+    gap: 3px;
+  }
+  .slot-time-col .time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  .slot-time-col .time-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(200,168,75,0.35);
+    margin-top: 4px;
+  }
+
+  .slot-icon-col {
+    background: var(--sand);
+    border-right: 1px solid var(--sand-dark);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 14px 0;
+    font-size: 17px;
+  }
+
+  .slot-body-col {
+    padding: 14px 16px;
+  }
+  .slot-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .slot-desc {
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+  .slot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .tag-kl  { background: var(--jungle-light); color: var(--gold-light); }
+  .tag-cost { background: #f0f7e8; color: #3a5e1a; border: 1px solid #c8e0a0; }
+  .tag-key  { background: #fdf0e0; color: #7a4a10; border: 1px solid #e8c870; }
+  .tag-free { background: #e8f4f8; color: #1a5070; border: 1px solid #a0cce0; }
+  .tag-vote { background: #f0ecfc; color: #4a30a0; border: 1px solid #c0b0f0; }
+
+  /* Featured slot (Kohlantalloires, Olympiades) */
+  .slot.featured {
+    border-color: var(--gold);
+    border-width: 1px;
+  }
+  .slot.featured .slot-time-col {
+    background: var(--gold);
+  }
+  .slot.featured .slot-time-col .time {
+    color: var(--jungle);
+  }
+  .slot.featured .slot-time-col .time-dot {
+    background: rgba(14,36,16,0.3);
+  }
+  .slot.featured .slot-body-col {
+    background: #fffbf0;
+  }
+  .slot.featured .slot-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--jungle);
+  }
+
+  /* Day separator */
+  .day-rule {
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 40px 0 0;
+  }
+
+  /* ── COMING SOON pages ── */
+  .coming-soon {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .coming-soon-glyph {
+    width: 64px; height: 64px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    background: var(--jungle);
+    color: var(--gold);
+  }
+  .coming-soon h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .coming-soon p {
+    font-size: 13px;
+    color: var(--ink-light);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 680px) {
+    .hero { padding: 36px 20px 32px; }
+    .content { padding: 0 20px 48px; }
+    .day-block { padding-left: 16px; }
+    .slot { grid-template-columns: 56px 34px 1fr; }
+    .hero-title { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">EVG Dam</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="show('programme')"><div class="tab-dot"></div>Programme</div>
+    <div class="nav-tab" onclick="show('olympiades')"><div class="tab-dot"></div>Olympiades</div>
+    <div class="nav-tab" onclick="show('quiz')"><div class="tab-dot"></div>Quiz Dam <span class="soon">bientôt</span></div>
+    <div class="nav-tab" onclick="show('logistique')"><div class="tab-dot"></div>Logistique</div>
+    <div class="nav-tab" onclick="show('scores')"><div class="tab-dot"></div>Scores <span class="soon">bientôt</span></div>
+  </div>
+</nav>
+
+<!-- ══════════════ PROGRAMME ══════════════ -->
+<div id="page-programme" class="page active">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Évènement du siècle · Juin 2026</div>
+    <div class="hero-title">Koh-Lanta <em>Annecy</em></div>
+    <div class="hero-subtitle">L'aventure commence ici.</div>
+    <div class="hero-meta">
+      <div class="hero-pill">📍 <span>Doussard</span> — bord du lac d'Annecy</div>
+      <div class="hero-pill">📅 <span>18 → 21 juin 2026</span></div>
+      <div class="hero-pill">🏕️ <span>10 aventuriers</span></div>
+      <div class="hero-pill">🎯 <span>Dam</span> — futur marié</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- JEUDI -->
+    <div class="day-block">
+      <div class="day-label">
+        <div class="day-name">Jeudi</div>
+        <div class="day-date">18 juin</div>
+        <div class="day-tagline">Arrivée sur l'île</div>
+      </div>
+      <div class="timeline">
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">14h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏠</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Arrivée à la maison · Courses &amp; installation</div>
+            <div class="slot-desc">Prise de possession du camp de base à Doussard.</div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">15h30</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🚗</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Départ vers Talloires</div>
+            <div class="slot-desc">30 min de route depuis Doussard.</div>
+          </div>
+        </div>
+
+        <div class="slot featured">
+          <div class="slot-time-col"><div class="time">16h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🌴</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Kohlantalloires — Activité outdoor officielle</div>
+            <div class="slot-desc">5 vs 5, 2h30 dans la nature. Parcours du combattant, course d'orientation chronométrée, relais VTT &amp; faufilade, mimes suspendus en mode Time's Up aérien, énigmes &amp; casse-têtes sous pression.</div>
+            <div class="slot-tags">
+              <span class="tag tag-kl">Koh-Lanta officiel</span>
+              <span class="tag tag-cost">50 € / pers.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">21h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🍺</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Dîner &amp; soirée au camp</div>
+            <div class="slot-desc">Tournoi de jeux : beer pong, relais, et autres joyeusetés.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="day-rule"></div>
+
+    <!-- VENDREDI -->
+    <div class="day-block">
+      <div class="day-label">
+        <div class="day-name">Vendredi</div>
+        <div class="day-date">19 juin</div>
+        <div class="day-tagline">Le lac s'éveille</div>
+      </div>
+      <div class="timeline">
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">Matin</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏃</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Activités libres</div>
+            <div class="slot-desc">Rando, run ou grasse matinée — chacun son camp.</div>
+            <div class="slot-tags"><span class="tag tag-free">Libre</span></div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">12h30</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🥪</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Déjeuner au camp</div>
+            <div class="slot-desc">Sandwichs maison ou pizzas.</div>
+          </div>
+        </div>
+
+        <div class="slot featured">
+          <div class="slot-time-col"><div class="time">13h30</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">⛵</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Location bateau · Wakeboard · Apéro sur le lac</div>
+            <div class="slot-desc">Balade nautique, wakeboard, apéro flottant avec vue sur les Alpes. 10 min en voiture depuis le camp.</div>
+            <div class="slot-tags">
+              <span class="tag tag-cost">~55 € / pers.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">19h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🌙</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Soirée — au vote de la tribu</div>
+            <div class="slot-desc">Option 1 : soirée à la maison &nbsp;·&nbsp; Option 2 : boîte à Annecy jusqu'à 5h du mat.</div>
+            <div class="slot-tags"><span class="tag tag-vote">Vote de la tribu</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="day-rule"></div>
+
+    <!-- SAMEDI -->
+    <div class="day-block">
+      <div class="day-label">
+        <div class="day-name">Samedi</div>
+        <div class="day-date">20 juin</div>
+        <div class="day-tagline">Le jour des épreuves</div>
+      </div>
+      <div class="timeline">
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">Matin</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏃</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Activités libres</div>
+            <div class="slot-desc">Rando, run ou grasse matinée.</div>
+            <div class="slot-tags"><span class="tag tag-free">Libre</span></div>
+          </div>
+        </div>
+
+        <div class="slot featured">
+          <div class="slot-time-col"><div class="time">11h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🪂</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Baptême de parapente — Dam s'envole</div>
+            <div class="slot-desc">Dam décolle depuis le col de la Forclaz pendant que le reste de la tribu prépare la maison pour les olympiades de l'après-midi.</div>
+            <div class="slot-tags">
+              <span class="tag tag-key">Dam only</span>
+              <span class="tag tag-cost">100 € Dam · ~13 € / reste du groupe</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot featured">
+          <div class="slot-time-col"><div class="time">13h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏆</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Olympiades Koh-Lanta — 2 tribus · 10 épreuves</div>
+            <div class="slot-desc">Quiz sur la vie de Dam, relais aventure dans le jardin, flunky, mimes &amp; devinettes, chasse au trésor, construction de radeau, discours de tribu, Conseil Final... 4h de compétition au programme.</div>
+            <div class="slot-tags">
+              <span class="tag tag-kl">Pièce maîtresse</span>
+              <span class="tag tag-key">Détails dans l'onglet Olympiades</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">~16h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🎁</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Moment émotion &amp; cadeau</div>
+            <div class="slot-desc">Discours, histoires, et remise du cadeau audio — la bande son de sa vie.</div>
+            <div class="slot-tags"><span class="tag tag-key">Moment fort</span></div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">18h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🌊</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Dîner au Wakapala · Duingt</div>
+            <div class="slot-desc">Bar-restaurant plage privée à Duingt. 10 min en uber depuis le camp.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="day-rule"></div>
+
+    <!-- DIMANCHE -->
+    <div class="day-block">
+      <div class="day-label">
+        <div class="day-name">Dimanche</div>
+        <div class="day-date">21 juin</div>
+        <div class="day-tagline">L'île te libère</div>
+      </div>
+      <div class="timeline">
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">Matin</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏊</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Activités libres</div>
+            <div class="slot-desc">Dernière baignade, rando ou récupération selon l'état des troupes.</div>
+            <div class="slot-tags"><span class="tag tag-free">Libre</span></div>
+          </div>
+        </div>
+
+        <div class="slot">
+          <div class="slot-time-col"><div class="time">12h00</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🏙️</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Déjeuner &amp; balade à Annecy</div>
+            <div class="slot-desc">Vieille ville, canaux, dernier repas d'aventuriers.</div>
+          </div>
+        </div>
+
+        <div class="slot featured">
+          <div class="slot-time-col"><div class="time">15h30</div><div class="time-dot"></div></div>
+          <div class="slot-icon-col">🚆</div>
+          <div class="slot-body-col">
+            <div class="slot-title">Retours &amp; départs</div>
+            <div class="slot-desc">Trains et voitures — l'aventure s'arrête ici. Le conseil a parlé.</div>
+            <div class="slot-tags"><span class="tag tag-key">Fin de l'aventure</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ OLYMPIADES ══════════════ -->
+<div id="page-olympiades" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Samedi 20 juin · 13h → 17h</div>
+    <div class="hero-title">Les <em>Olympiades</em></div>
+    <div class="hero-subtitle">Votez pour vos épreuves favorites.</div>
+    <div class="hero-meta">
+      <div class="hero-pill">🏕️ <span>2 tribus</span> de 5 joueurs</div>
+      <div class="hero-pill">⏱️ <span>4h</span> de compétition</div>
+      <div class="hero-pill">🎯 <span>8 à 10 épreuves</span> à sélectionner</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="vote-intro">
+      <p>Voici toutes les épreuves envisagées. <strong>Votez pour vos favoris</strong> — les épreuves avec le plus de votes seront retenues pour le programme final.</p>
+      <div class="vote-counter-bar">
+        <span id="vote-summary">0 vote enregistré</span>
+        <button class="reset-btn" onclick="resetVotes()">Réinitialiser</button>
+      </div>
+    </div>
+
+    <div class="cat-label">Épreuves physiques</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card" id="e1">
+        <div class="epreuve-header">
+          <div class="epreuve-num">01</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-physique">Physique</span>
+            <span class="etag etag-duree">15 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Relais des Torches</h3>
+        <p class="epreuve-desc">5 joueurs par équipe, 5 étapes enchaînées dans le jardin. Chaque étape a sa contrainte : sprint normal, marche en crabe, marche arrière, ballon coincé entre les genoux, dernière étape à deux joueurs attachés par la cheville. Le bâton-torche passe de main en main. Première équipe à franchir la ligne avec tous ses membres gagne.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">1 bâton ou torche · 1 ballon · 1 foulard pour la cheville · rubalise pour délimiter le parcours</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e1')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e1-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e2">
+        <div class="epreuve-header">
+          <div class="epreuve-num">02</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-physique">Physique</span>
+            <span class="etag etag-duree">10 min</span>
+            <span class="etag etag-setup">Setup requis</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Pont de Singe</h3>
+        <p class="epreuve-desc">Une sangle ou slackline tendue entre deux arbres à 40cm du sol. Traverser sans poser les pieds par terre. Format éliminatoire : chaque chute = out. Dernier survivant de chaque équipe s'affronte en finale. Nécessite deux arbres suffisamment proches dans le jardin — à confirmer sur place.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">1 slackline ou sangle (~20€) · 2 arbres ou poteaux solides</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e2')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e2-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e3">
+        <div class="epreuve-header">
+          <div class="epreuve-num">03</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-physique">Physique</span>
+            <span class="etag etag-duree">10 min</span>
+            <span class="etag etag-eau">Eau</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Tir à la Corde Aquatique</h3>
+        <p class="epreuve-desc">Tir à la corde classique 5v5, mais l'équipe perdante se prend un seau d'eau. 3 manches. En juin au bord du lac, l'enjeu est réel — personne ne veut finir trempé avant les olympiades. L'équipe qui gagne 2 manches sur 3 remporte l'épreuve.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">1 corde solide (~5m) · 2 seaux d'eau · repère au sol (rubalise ou ligne tracée)</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e3')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e3-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e4">
+        <div class="epreuve-header">
+          <div class="epreuve-num">04</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-physique">Physique</span>
+            <span class="etag etag-duree">15 min</span>
+            <span class="etag etag-eau">Eau</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">La Chaîne de Survie</h3>
+        <p class="epreuve-desc">Les 5 membres de chaque équipe s'assoient en ligne indienne, les yeux bandés. Chacun tient un seau rempli d'eau. Au signal, chaque joueur doit verser son seau dans le seau de la personne assise derrière lui — à l'aveugle, sans voir ce qu'il fait. Le dernier de la chaîne reçoit (ou non) ce qui reste et vide dans un grand bac de mesure. L'équipe qui a transporté le plus d'eau gagne. Comme personne ne voit rien, tout le monde finit trempé — et c'est exactement l'objectif.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">10 bandeaux · 10 petits seaux ou éponges · 2 grands bacs de mesure · eau en quantité</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e4')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e4-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuves d'adresse</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card" id="e5">
+        <div class="epreuve-header">
+          <div class="epreuve-num">05</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-adresse">Adresse</span>
+            <span class="etag etag-duree">10 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Lancer du Collier d'Immunité</h3>
+        <p class="epreuve-desc">Un piquet planté dans le sol (ou une bouteille lestée). Chaque joueur lance 3 anneaux depuis des distances croissantes : 2m, 3m, 4m. Format tournoi 1v1 — les 5 duels se jouent en simultané, score total détermine l'équipe gagnante. Symbolique fort, rapide à jouer, parfait en début d'olympiades.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">10 anneaux (palets ou cerceaux en carton découpé) · 2 piquets ou bouteilles lestées</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e5')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e5-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e6">
+        <div class="epreuve-header">
+          <div class="epreuve-num">06</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-adresse">Adresse</span>
+            <span class="etag etag-duree">15 min</span>
+            <span class="etag etag-alcool">🍺 Alcool</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Sniper Aveugle</h3>
+        <p class="epreuve-desc">Un joueur aveugle (bandeau) doit naviguer un parcours d'obstacles et finir par viser une cible (seau ou bouteille) avec une balle, guidé uniquement par les instructions verbales de son équipe. Twist : l'équipe adverse a le droit de crier de fausses instructions pour brouiller les pistes. Si le sniper rate sa cible finale, il boit. 2 duels simultanés, meilleur score d'équipe gagne.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">2 bandeaux · 2 balles tennis · 2 seaux cibles · obstacles variés (chaises, cordes) · boissons</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e6')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e6-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuves mentales</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card featured-card" id="e7">
+        <div class="epreuve-header">
+          <div class="epreuve-num">07</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-mental">Mental</span>
+            <span class="etag etag-duree">15 min</span>
+            <span class="etag etag-alcool">🍺 Alcool</span>
+            <span class="etag etag-incontournable">Incontournable</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Quiz de la Vie de Dam</h3>
+        <p class="epreuve-desc">10 questions préparées en amont sur les anecdotes, goûts, dates clés et moments marquants de la vie de Dam. Format buzzer : main levée, première équipe à répondre tente sa chance. Bonne réponse = 2 pts. Mauvaise réponse = l'équipe adverse peut voler ET l'équipe fautive boit. Dam est l'arbitre et commente chaque réponse en direct — il est autant le show que le sujet.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Liste de 10 questions préparée à l'avance (voir onglet Quiz) · boissons</span>
+        </div>
+        <button class="vote-btn voted" onclick="vote('e7')">
+          <span class="vote-icon">★</span>
+          <span class="vote-text">Épreuve incontournable</span>
+          <span class="vote-count" id="e7-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e8">
+        <div class="epreuve-header">
+          <div class="epreuve-num">08</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-mental">Mental</span>
+            <span class="etag etag-duree">15 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Bingo des Anecdotes</h3>
+        <p class="epreuve-desc">Chaque participant reçoit une grille de 9 cases avec des situations : "a une photo embarrassante de Dam sur son téléphone", "a assisté à la demande en mariage", "connaît l'aventurier Koh-Lanta préféré de Dam", "a dormi dans le même lit que Dam", "peut imiter Dam en ce moment même"... On se lève et on cherche dans le groupe qui correspond à chaque case. Premier à aligner 3 cases gagne des points pour sa tribu. Brise-glace parfait, révèle des anecdotes que même Dam ne connaît pas.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">10 grilles imprimées ou dessinées à la main · stylos</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e8')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e8-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e9">
+        <div class="epreuve-header">
+          <div class="epreuve-num">09</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-mental">Mental</span>
+            <span class="etag etag-duree">15 min</span>
+            <span class="etag etag-alcool">🍺 Alcool</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Mime & Devinettes Koh-Lanta</h3>
+        <p class="epreuve-desc">15 mots ou situations à mimer, tous liés à Koh-Lanta ou à la vie de Dam : "trahison d'alliance", "collier d'immunité", "naufrage", "Dam qui pleure devant la télé", "Dam au bureau un lundi matin", "la demande en mariage"... Équipes en alternance, 1 minute par équipe, 1 pt par mot trouvé. Règle bonus : si le mimeur fait rire Dam sans que son équipe trouve, Dam peut imposer un shot à l'équipe.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">15 cartes mots préparées à l'avance · chrono · sifflet · boissons</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e9')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e9-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e10">
+        <div class="epreuve-header">
+          <div class="epreuve-num">10</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-mental">Mental</span>
+            <span class="etag etag-duree">20 min</span>
+            <span class="etag etag-alcool">🍺 Alcool</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Jenga Géant des Gages</h3>
+        <p class="epreuve-desc">Jenga géant avec des gages écrits sur une pièce sur trois. Les gages sont personnalisés pour Dam et le groupe : "imiter Dam pendant 30 secondes", "raconter ton pire souvenir avec Dam", "boire cul sec", "choisir quelqu'un dans le groupe qui doit boire"... Format équipe : les joueurs alternent, chaque tour raté = boit + perd 1 point. L'équipe avec le plus de points quand la tour s'effondre gagne.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Jenga géant (~30€ sur Amazon) · marqueur pour écrire les gages · boissons</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e10')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e10-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuves de construction</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card" id="e11">
+        <div class="epreuve-header">
+          <div class="epreuve-num">11</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-construction">Construction</span>
+            <span class="etag etag-duree">20 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Radeau de Survie</h3>
+        <p class="epreuve-desc">Kit identique pour chaque équipe : bâtons, ficelle, carton, scotch, bouteilles plastiques comme flotteurs. 15 minutes pour construire la structure la plus solide. Test : résister à 3 ballons d'eau lancés depuis 3 mètres. Dam + 1 juré notent sur 3 critères : solidité, créativité, pitch de 30 secondes. Avec le lac à côté, la structure qui survit au test peut finir dans l'eau pour la photo finale.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Bâtons ou bambous (x10 par équipe) · ficelle · carton · scotch · bouteilles plastiques · ballons d'eau pour le test</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e11')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e11-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuves créatives</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card" id="e12">
+        <div class="epreuve-header">
+          <div class="epreuve-num">12</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-creative">Créatif</span>
+            <span class="etag etag-duree">15 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Concours d'Imitation</h3>
+        <p class="epreuve-desc">Chaque équipe désigne 2 ou 3 champions. Chacun doit donner sa meilleure imitation de Dam — soit physique en s'habillant comme lui avec ce qu'on a sous la main, soit orale en parlant comme lui, soit comportementale en rejouant une de ses scènes cultes. 10 minutes de préparation, puis passage en live devant tout le groupe. Dam note chaque prestation sur 10. L'équipe avec le meilleur total gagne.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Fringues et accessoires de Dam (à chaparder discrètement) · carton de note · chrono</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e12')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e12-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e13">
+        <div class="epreuve-header">
+          <div class="epreuve-num">13</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-creative">Créatif</span>
+            <span class="etag etag-duree">15 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">La Pub de Dam</h3>
+        <p class="epreuve-desc">Chaque équipe a 10 minutes pour créer une publicité de 45 secondes pour "vendre" Dam à un acheteur imaginaire. Slogan obligatoire, démonstration produit, argumentaire de vente. Passage en live, Dam vote pour la meilleure pub. Une des épreuves qui génère le plus de répliques mémorables — les slogans ressortent toute la soirée.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Papier + stylos pour préparer · chrono · smartphone pour filmer si souhaité</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e13')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e13-count"></span>
+        </button>
+      </div>
+
+      <div class="epreuve-card" id="e14">
+        <div class="epreuve-header">
+          <div class="epreuve-num">14</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-creative">Créatif</span>
+            <span class="etag etag-duree">10 min</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Procès de Dam</h3>
+        <p class="epreuve-desc">Une équipe est l'accusation, l'autre la défense. Dam est jugé pour un "crime" inventé et hilarant — par exemple : "avoir regardé Koh-Lanta pendant leur premier weekend en amoureux" ou "avoir pleuré à un épisode mais nié l'avoir fait". 3 minutes de plaidoirie par équipe, puis Dam vote pour le meilleur argumentaire. Aucun matos, pur impro, génère toujours des moments mémorables et des révélations involontaires.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Aucun — impro totale · éventuellement un marteau de juge pour l'ambiance</span>
+        </div>
+        <button class="vote-btn" onclick="vote('e14')">
+          <span class="vote-icon">☆</span>
+          <span class="vote-text">Je vote pour cette épreuve</span>
+          <span class="vote-count" id="e14-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuves de boisson</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card" id="e15">
+        <div class="epreuve-header">
+          <div class="epreuve-num">15</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-boisson">Boisson</span>
+            <span class="etag etag-duree">20 min</span>
+            <span class="etag etag-alcool">🍺 Alcool</span>
+            <span class="etag etag-incontournable">Incontournable</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Flunky Koh-Lanta</h3>
+        <p class="epreuve-desc">Règle classique : bouteille plastique au centre, chaque joueur lance une balle de tennis depuis son camp. Quand tu touches la bouteille, ton équipe boit jusqu'à ce qu'un adversaire la relève. 3 manches, 5 pts par manche gagnée. Variante Koh-Lanta : Dam peut choisir de "rejoindre" l'équipe perdante et jouer en solo contre l'équipe adverse entière — si Dam gagne seul, il rapporte 10 pts bonus.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">1 bouteille plastique vide · 1 balle de tennis · bières ou boissons pour chaque joueur</span>
+        </div>
+        <button class="vote-btn voted" onclick="vote('e15')">
+          <span class="vote-icon">★</span>
+          <span class="vote-text">Épreuve incontournable</span>
+          <span class="vote-count" id="e15-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="cat-label">Épreuve finale</div>
+    <div class="epreuves-grid">
+
+      <div class="epreuve-card featured-card" id="e16">
+        <div class="epreuve-header">
+          <div class="epreuve-num">16</div>
+          <div class="epreuve-meta">
+            <span class="etag etag-finale">Finale</span>
+            <span class="etag etag-duree">15 min</span>
+            <span class="etag etag-incontournable">Incontournable</span>
+          </div>
+        </div>
+        <h3 class="epreuve-title">Le Conseil Final</h3>
+        <p class="epreuve-desc">L'épreuve finale réservée à Dam en solo. Dam joue pour l'équipe qui est en train de perdre au classement — pour tout remettre en jeu jusqu'au bout et maximiser le drama. L'épreuve elle-même est une surprise préparée à l'avance : dé géant, pile ou face sur une question impossible, ou un dernier défi physique. Après l'épreuve, Dam est solennellement déclaré "aventurier éliminé"... puis réintégré comme grand vainqueur de son EVG. Collier d'immunité DIY obligatoire. Musique Koh-Lanta en fond.</p>
+        <div class="epreuve-matos">
+          <span class="matos-label">Matos</span>
+          <span class="matos-val">Dé géant ou pièce · collier d'immunité DIY (ficelle + coquillage ou médaille) · enceinte Bluetooth · playlist Koh-Lanta</span>
+        </div>
+        <button class="vote-btn voted" onclick="vote('e16')">
+          <span class="vote-icon">★</span>
+          <span class="vote-text">Épreuve incontournable</span>
+          <span class="vote-count" id="e16-count"></span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .vote-intro {
+    margin: 32px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .vote-intro p {
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+  .vote-intro strong { color: var(--ink); }
+  .vote-counter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  #vote-summary {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+  .reset-btn {
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--sand-dark);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-light);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: var(--ink-light); color: var(--ink); }
+
+  .cat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+
+  .epreuves-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .epreuve-card {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .epreuve-card:hover {
+    box-shadow: 0 4px 20px rgba(14,36,16,0.08);
+    border-color: rgba(200,168,75,0.4);
+  }
+  .epreuve-card.featured-card {
+    border-color: var(--gold);
+    background: #fffbf0;
+  }
+
+  .epreuve-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .epreuve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--sand-dark);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .featured-card .epreuve-num { color: rgba(200,168,75,0.4); }
+
+  .epreuve-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .etag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 7px;
+    border-radius: 2px;
+  }
+  .etag-physique    { background: #fde8e8; color: #8b2020; }
+  .etag-adresse     { background: #e8f0fd; color: #1a3a7c; }
+  .etag-mental      { background: #e8f8e8; color: #1a5c1a; }
+  .etag-construction{ background: #fdf4e8; color: #7c5010; }
+  .etag-creative    { background: #f0e8fd; color: #4a1a7c; }
+  .etag-boisson     { background: #fef8e0; color: #7c6010; }
+  .etag-finale      { background: var(--jungle); color: var(--gold); }
+  .etag-duree       { background: var(--sand); color: var(--ink-light); }
+  .etag-eau         { background: #e0f4fd; color: #105070; }
+  .etag-alcool      { background: #fef0e0; color: #8b5010; }
+  .etag-setup       { background: #f8e8f0; color: #7c1050; }
+  .etag-incontournable { background: var(--jungle); color: var(--gold-light); }
+
+  .epreuve-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .epreuve-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .epreuve-matos {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    background: var(--sand);
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .matos-label {
+    font-weight: 500;
+    color: var(--ink-mid);
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 1px;
+  }
+  .matos-val { color: var(--ink-light); line-height: 1.5; }
+
+  .vote-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--sand-dark);
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .vote-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .vote-btn.voted {
+    border-color: var(--jungle);
+    background: var(--jungle);
+    color: var(--gold-light);
+  }
+  .vote-btn.voted .vote-icon { color: var(--gold); }
+  .vote-icon { font-size: 14px; flex-shrink: 0; }
+  .vote-text { flex: 1; }
+  .vote-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+</style>
+
+<script>
+(function() {
+  const LOCKED = ['e7', 'e15', 'e16'];
+  const votes = JSON.parse(localStorage.getItem('evg-votes') || '{}');
+
+  LOCKED.forEach(id => { votes[id] = votes[id] || ['★']; });
+
+  function save() { localStorage.setItem('evg-votes', JSON.stringify(votes)); }
+
+  function render() {
+    let total = 0;
+    Object.keys(votes).forEach(id => {
+      const count = votes[id] ? votes[id].length : 0;
+      const btn = document.querySelector('#' + id + ' .vote-btn');
+      const countEl = document.getElementById(id + '-count');
+      if (!btn) return;
+      if (LOCKED.includes(id)) return;
+      if (count > 0) {
+        btn.classList.add('voted');
+        btn.querySelector('.vote-icon').textContent = '★';
+        btn.querySelector('.vote-text').textContent = 'Voté !';
+        if (countEl) countEl.textContent = count + ' vote' + (count > 1 ? 's' : '');
+        total += count;
+      } else {
+        btn.classList.remove('voted');
+        btn.querySelector('.vote-icon').textContent = '☆';
+        btn.querySelector('.vote-text').textContent = 'Je vote pour cette épreuve';
+        if (countEl) countEl.textContent = '';
+      }
+    });
+    const summary = document.getElementById('vote-summary');
+    if (summary) summary.textContent = total + ' vote' + (total > 1 ? 's' : '') + ' enregistré' + (total > 1 ? 's' : '');
+  }
+
+  window.vote = function(id) {
+    if (LOCKED.includes(id)) return;
+    if (votes[id] && votes[id].length > 0) {
+      votes[id] = [];
+    } else {
+      votes[id] = ['★'];
+    }
+    save();
+    render();
+  };
+
+  window.resetVotes = function() {
+    Object.keys(votes).forEach(id => {
+      if (!LOCKED.includes(id)) votes[id] = [];
+    });
+    save();
+    render();
+  };
+
+  document.addEventListener('DOMContentLoaded', render);
+  setTimeout(render, 100);
+})();
+</script>
+
+<div id="page-quiz" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Épreuve 7 · Olympiades</div>
+    <div class="hero-title">Le Quiz <em>Dam</em></div>
+    <div class="hero-subtitle">10 questions. 20 points. Une seule vérité.</div>
+  </div>
+  <div class="coming-soon">
+    <div class="coming-soon-glyph">🧠</div>
+    <h2>En construction</h2>
+    <p>10 questions sur la vie, les goûts et les anecdotes de Dam. À compléter avant le weekend — document animateur uniquement.</p>
+  </div>
+</div>
+
+<!-- ══════════════ LOGISTIQUE ══════════════ -->
+<div id="page-logistique" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Prep · À faire avant le 18 juin</div>
+    <div class="hero-title">Logistique &amp; <em>Matos</em></div>
+    <div class="hero-subtitle">Tout ce qu'il faut acheter, apporter, préparer.</div>
+    <div class="hero-meta">
+      <div class="hero-pill">🛒 <span>Achats</span> à prévoir</div>
+      <div class="hero-pill">🎒 <span>À apporter</span> le jour J</div>
+      <div class="hero-pill">📝 <span>À préparer</span> en amont</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="logi-intro">
+      <p>Cette liste se met à jour en fonction des épreuves retenues. Les éléments marqués <strong>Achat</strong> sont à commander ou acheter avant le weekend. Ceux marqués <strong>Préparer</strong> demandent du travail en amont (la semaine avant ou la veille).</p>
+    </div>
+
+    <!-- WEEKEND GENERAL -->
+    <div class="logi-section">
+      <div class="logi-section-title">
+        <span class="logi-section-icon">🏕️</span>
+        Weekend — général
+      </div>
+      <div class="logi-table">
+        <div class="logi-row logi-header">
+          <div>Élément</div>
+          <div>Détail</div>
+          <div>Type</div>
+          <div>Responsable</div>
+        </div>
+        <div class="logi-row">
+          <div>Bandanas rouges</div>
+          <div>5 pièces — couleur tribu Rouge</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Bandanas bleus</div>
+          <div>5 pièces — couleur tribu Bleu</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Collier d'immunité DIY</div>
+          <div>Ficelle + coquillage ou médaille — pour le Conseil Final</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Enceinte Bluetooth</div>
+          <div>Pour la musique Koh-Lanta et l'ambiance générale</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Playlist Koh-Lanta</div>
+          <div>Thème principal + musiques d'épreuves — téléchargées offline</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Sifflet animateur</div>
+          <div>Pour lancer / arrêter les épreuves</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Chronomètre</div>
+          <div>Téléphone suffit — prévoir une appli dédiée</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Tableau de scores</div>
+          <div>Grande feuille cartonnée + marqueurs — affiché visible de tous</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÉPREUVES -->
+    <div class="logi-section">
+      <div class="logi-section-title">
+        <span class="logi-section-icon">🏆</span>
+        Olympiades — matos par épreuve
+        <span class="logi-note">Liste complète · à affiner après sélection finale</span>
+      </div>
+      <div class="logi-table">
+        <div class="logi-row logi-header">
+          <div>Épreuve</div>
+          <div>Matos nécessaire</div>
+          <div>Type</div>
+          <div>Coût est.</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">01 · Relais des Torches</div>
+          <div>2 bâtons · 2 ballons · 2 foulards · rubalise</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~10€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">02 · Pont de Singe</div>
+          <div>1 slackline ou sangle (2 arbres requis sur place)</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~20€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">03 · Tir à la Corde</div>
+          <div>1 corde solide 5m · 2 seaux · repère au sol</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~15€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">04 · Chaîne de Survie</div>
+          <div>10 bandeaux · 10 seaux · 2 grands bacs de mesure</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~25€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">05 · Lancer du Collier</div>
+          <div>10 anneaux ou cerceaux carton · 2 piquets</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-cost">~5€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">06 · Sniper Aveugle</div>
+          <div>2 bandeaux · 2 balles tennis · 2 seaux · obstacles (chaises)</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">07 · Quiz Dam</div>
+          <div>Liste 10 questions imprimée (voir onglet Quiz)</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">08 · Bingo des Anecdotes</div>
+          <div>10 grilles imprimées · stylos</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-cost">~2€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">09 · Mime & Devinettes</div>
+          <div>15 cartes mots préparées · sifflet</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">10 · Jenga Géant</div>
+          <div>Jenga géant · marqueur permanent</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~30€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">11 · Radeau de Survie</div>
+          <div>Bâtons x20 · ficelle · carton · scotch · bouteilles plastiques · ballons d'eau</div>
+          <div><span class="ltype ltype-achat">Achat</span></div>
+          <div class="logi-cost">~15€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">12 · Concours d'Imitation</div>
+          <div>Accessoires et fringues de Dam (à chaparder) · carton de note</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">13 · Pub de Dam</div>
+          <div>Papier + stylos · chrono · smartphone pour filmer</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">14 · Procès de Dam</div>
+          <div>Aucun — impro totale (marteau de juge optionnel)</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">15 · Flunky</div>
+          <div>1 bouteille plastique · 1 balle de tennis · boissons</div>
+          <div><span class="ltype ltype-apporter">Apporter</span></div>
+          <div class="logi-cost">0€</div>
+        </div>
+        <div class="logi-row">
+          <div class="logi-ep-num">16 · Conseil Final</div>
+          <div>Dé géant ou pièce · collier d'immunité (voir ci-dessus) · enceinte + playlist</div>
+          <div><span class="ltype ltype-faire">À faire</span></div>
+          <div class="logi-cost">~20€</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREP AMONT -->
+    <div class="logi-section">
+      <div class="logi-section-title">
+        <span class="logi-section-icon">📝</span>
+        Préparation en amont — à faire avant d'arriver
+      </div>
+      <div class="logi-table">
+        <div class="logi-row logi-header">
+          <div>Tâche</div>
+          <div>Détail</div>
+          <div>Quand</div>
+          <div>Responsable</div>
+        </div>
+        <div class="logi-row">
+          <div>Questions Quiz Dam</div>
+          <div>10 questions + réponses — voir onglet Quiz</div>
+          <div><span class="ltype ltype-avant">Avant J-3</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Grilles Bingo des Anecdotes</div>
+          <div>10 grilles de 9 cases à imprimer ou dessiner</div>
+          <div><span class="ltype ltype-avant">Avant J-3</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Cartes Mime & Devinettes</div>
+          <div>15 mots/situations liés à Koh-Lanta et Dam</div>
+          <div><span class="ltype ltype-avant">Avant J-3</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Gages Jenga</div>
+          <div>Liste de ~20 gages personnalisés à écrire sur les pièces</div>
+          <div><span class="ltype ltype-avant">Avant J-1</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Indices Chasse au trésor</div>
+          <div>5 indices par équipe à cacher dans le jardin</div>
+          <div><span class="ltype ltype-veille">Veille au soir</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Collier d'immunité DIY</div>
+          <div>Ficelle + médaille ou coquillage — pour la cérémonie finale</div>
+          <div><span class="ltype ltype-avant">Avant J-1</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Playlist Koh-Lanta</div>
+          <div>Thème officiel + ambiances — téléchargée offline sur le téléphone animateur</div>
+          <div><span class="ltype ltype-avant">Avant J-1</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+        <div class="logi-row">
+          <div>Tableau de scores</div>
+          <div>Grand tableau avec noms des tribus + grille des épreuves</div>
+          <div><span class="ltype ltype-veille">Veille au soir</span></div>
+          <div class="logi-resp">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUDGET ESTIMÉ -->
+    <div class="logi-section">
+      <div class="logi-section-title">
+        <span class="logi-section-icon">💰</span>
+        Budget estimé — olympiades
+      </div>
+      <div class="budget-grid">
+        <div class="budget-card">
+          <div class="budget-label">Achats matos</div>
+          <div class="budget-val">~115€</div>
+          <div class="budget-sub">Si toutes les épreuves retenues</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-label">Après sélection finale</div>
+          <div class="budget-val">~50–70€</div>
+          <div class="budget-sub">Estimation pour 8–10 épreuves</div>
+        </div>
+        <div class="budget-card">
+          <div class="budget-label">Par organisateur</div>
+          <div class="budget-val">~20–25€</div>
+          <div class="budget-sub">Si partagé entre 3 personnes</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .logi-intro {
+    margin: 32px 0 8px;
+    font-size: 14px;
+    color: var(--ink-light);
+    line-height: 1.7;
+  }
+  .logi-intro strong { color: var(--ink); }
+
+  .logi-section {
+    margin-top: 36px;
+  }
+  .logi-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--sand-dark);
+    margin-bottom: 12px;
+  }
+  .logi-section-icon { font-size: 18px; }
+  .logi-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-left: auto;
+  }
+
+  .logi-table {
+    border: 1px solid var(--sand-dark);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .logi-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 110px 100px;
+    gap: 0;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--sand-dark);
+    font-size: 13px;
+    align-items: center;
+  }
+  .logi-row:last-child { border-bottom: none; }
+  .logi-row:nth-child(even):not(.logi-header) { background: var(--sand); }
+  .logi-header {
+    background: var(--jungle);
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+  .logi-ep-num { font-weight: 500; color: var(--ink); }
+  .logi-cost { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink-light); }
+  .logi-resp { color: var(--ink-light); font-style: italic; font-size: 12px; }
+
+  .ltype {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .ltype-achat   { background: #fde8e8; color: #8b2020; }
+  .ltype-apporter{ background: #e8f0fd; color: #1a3a7c; }
+  .ltype-faire   { background: #e8f8e8; color: #1a5c1a; }
+  .ltype-avant   { background: #fdf4e8; color: #7c5010; }
+  .ltype-veille  { background: #f0e8fd; color: #4a1a7c; }
+
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .budget-card {
+    background: var(--white);
+    border: 1px solid var(--sand-dark);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .budget-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .budget-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--jungle);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .budget-sub {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+</style>
+
+<div id="page-scores" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">Live · Samedi après-midi</div>
+    <div class="hero-title">Tableau des <em>Scores</em></div>
+    <div class="hero-subtitle">Deux tribus. Un seul vainqueur.</div>
+  </div>
+  <div class="coming-soon">
+    <div class="coming-soon-glyph">📊</div>
+    <h2>En construction</h2>
+    <p>Tableau de bord live avec les points des deux tribus, épreuve par épreuve, à mettre à jour en temps réel le jour J.</p>
+  </div>
+</div>
+
+<script>
+function show(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
